@@ -1,0 +1,72 @@
+:root { font-size: 16px; background: #111827; }
+body { color: #e6eefc; }
+.studio { height: 100vh; height: 100dvh; display: flex; min-height: 410px; flex-direction: column; background: #121a29; padding-bottom: env(safe-area-inset-bottom); }
+.studio-bar, .tool-row, .studio-tabs, .ratios, .studio-name, .studio-foot { display: flex; align-items: center; }
+.studio-bar, .tool-row { padding: .78rem 1.55rem; gap: .85rem; }
+.studio-bar { border-bottom: 1px solid #313d51; justify-content: space-between; }
+.studio-name { gap: .46rem; color: white; font-weight: 800; font-size: 1.15rem; letter-spacing: -.045em; }
+.studio-name img { width: 1.85rem; }
+.studio-name span { font-size: .82rem; color: #b5c7e3; margin-left: .16rem; letter-spacing: 0; }
+.studio button, .tool-row select { padding: .55rem .95rem; font-size: .9rem; min-height: 2.6rem; border-radius: .55rem; font-weight: 600; color: #c9d6e9; }
+.studio button:hover { background: #344660; color: #fff; }
+.studio button[aria-pressed=true] { background: #32435e; color: white; }
+.studio-tabs, .ratios { display: flex; gap: .25rem; padding: .22rem; border-radius: .77rem; }
+.studio-tabs { background-color: #0d1421; }
+.studio-full { margin-left: min(12vw,11rem); }
+.tool-row { margin-block: .16rem; }
+.tool-row select, .replay, .real-trace { background: #212d41; border: 1px solid #384762; cursor: pointer; }
+.tool-row select { min-width: 14rem; }
+.ratios { margin-left: auto; }
+.ratios button { font-size: .85rem; padding-inline: .74rem; }
+.studio .clean-start { background: var(--blue); color: white; }
+.workspace { flex: 1; min-height: 0; display: flex; padding-inline: 1.55rem; gap: 1.3rem; }
+.monitor { flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; border-radius: .8rem; background: #080e18; overflow: hidden; }
+.film { position: relative; overflow: hidden; }
+.monitor iframe { position: absolute; inset: 0; border: 0; transform-origin: 0 0; display: block; }
+.studio-foot { justify-content: space-between; padding: .92rem 1.6rem; color: #9cafcd; font-size: .78rem; }
+.is-clean .workspace { padding: 0; }
+.is-clean .monitor { background: black; border-radius: 0; }
+.studio .restore { position: fixed; z-index: 20; top: 0; right: 0; opacity: 0; font-size: 1.1rem; height: 3.5rem; width: 3.5rem; }
+.studio .restore:is(:hover,:focus-visible) { opacity: .94; }
+.runner { background: #1e293c; min-height: 0; overflow: auto; width: clamp(260px,22vw,360px); border: 1px solid #32405a; border-radius: .8rem; padding: 1.3rem; }
+.runner h2, .runner output, .run-step strong { display: flex; align-items: center; gap: .5rem; }
+.runner h2 { font-size: 1.1rem; }
+.runner p { font-size: .84rem; color: #b6c4df; line-height: 1.6; margin-top: .4rem; }
+.runner .error { color: #ff9997; }
+.run-step { padding-top: .95rem; margin-top: .95rem; border-top: 1px solid #3b4861; }
+.run-step b { font: 550 .85rem var(--mono); color: #92a8cd; }
+.run-step strong { font-size: .96rem; }
+.run-step p { white-space: pre-line; font: 500 .8rem/1.62 var(--mono),var(--sans); }
+.run-step .success { color: #64efc1; }
+.run-step .failure { color: #ff9c91; }
+.run-step output { font: 600 1rem var(--mono),var(--sans); margin-top: .39rem; }
+.running strong { color: #84b7ff; }
+.running b { color: inherit; }
+@media (max-height: 800px) {
+  .tool-row, .studio-bar { padding-block: .45rem; }
+  .studio-foot { padding-block: .52rem; }
+  .runner { padding: .85rem 1rem; }
+  .run-step { padding-top: .73rem; margin-top: .73rem; }
+}
+@media (max-width: 960px) {
+  .studio-full { margin-left: auto; }
+  .studio-bar, .tool-row { gap: .45rem; flex-wrap: wrap; padding-inline: .8rem; }
+  .tool-row select { min-width: 9rem; }
+  .studio button, .tool-row select { font-size: .79rem; padding-inline: .65rem; gap: .3rem; }
+  .studio-foot { padding-inline: .85rem; }
+  .studio-foot span:last-child { display: none; }
+  .workspace { padding-inline: .8rem; }
+  .tool-row .real-trace { display: none; }
+}
+@media (max-width: 700px) {
+  .studio-bar { padding-block: .45rem; }
+  .studio-tabs { order: 3; width: 100%; justify-content: space-around; }
+  .tool-row { padding-block: .28rem; }
+  .tool-row select { flex: 1; }
+  .workspace { padding-top: .5rem; flex-direction: column; gap: .5rem; }
+  .runner { width: 100%; max-height: 23vh; }
+  .ratios { margin-left: 0; }
+  .studio .clean-start { margin-left: auto; }
+  .studio button { padding-inline: .5rem; }
+  .studio-foot { padding-block: .5rem; }
+}

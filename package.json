@@ -1,0 +1,53 @@
+{
+  "name": "anti-human-captcha",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && node scripts/audit-build.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "verify": "npm test && npm run build && npm run test:e2e",
+    "record": "node scripts/record.mjs",
+    "test:cross": "HC_BROWSERS=chromium,firefox,webkit playwright test",
+    "offline": "node scripts/standalone.mjs",
+    "test:offline": "node scripts/layout.mjs --offline",
+    "test:layout": "node scripts/layout.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "test:repeat": "node scripts/repeat.mjs",
+    "test:sharing": "node scripts/check-sharing.mjs",
+    "test:counter": "node scripts/check-pass-count.mjs",
+    "test:tls": "bash scripts/check-tls.sh",
+    "test:usage": "node scripts/check-usage.mjs",
+    "stats": "node scripts/stats.mjs",
+    "counter": "node server/main.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "lucide-react": "^1.91.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.0.2",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "4.1.12"
+  }
+}
